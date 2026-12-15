@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
-import { Menu, ShoppingBag, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { AnimatePresence, motion } from 'motion/react';
+import { Heart, Menu, Search, ShoppingBag, X } from 'lucide-react';
 import BrandLogo from './BrandLogo';
 
 const NAV_LINKS = [
@@ -10,41 +11,109 @@ const NAV_LINKS = [
   { label: 'Contact', to: '/contact' },
 ];
 
-export default function Navbar({ cartCount, onOpenCart }) {
+export default function Navbar({
+  cartCount,
+  wishlistCount = 0,
+  onOpenCart,
+  onOpenWishlist,
+  onOpenSearch,
+}) {
   const [scrolled, setScrolled] = useState(false);
+  const [hiddenOnScroll, setHiddenOnScroll] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [bagBumpKey, setBagBumpKey] = useState(0);
+  const prevCartCount = useRef(cartCount);
+  const lastScrollY = useRef(0);
+  const tickingRef = useRef(false);
+  const { pathname } = useLocation();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 18);
+    if (cartCount > prevCartCount.current) {
+      setBagBumpKey((prev) => prev + 1);
+    }
+    prevCartCount.current = cartCount;
+  }, [cartCount]);
+
+  useEffect(() => {
+    lastScrollY.current = window.scrollY;
+
+    const updateNavbarState = () => {
+      const currentY = Math.max(window.scrollY, 0);
+      const delta = currentY - lastScrollY.current;
+
+      setScrolled(currentY > 16);
+
+      if (currentY <= 60) {
+        setHiddenOnScroll(false);
+      } else if (delta > 3 && currentY > 110) {
+        setHiddenOnScroll(true);
+      } else if (delta < -3) {
+        setHiddenOnScroll(false);
+      }
+
+      lastScrollY.current = currentY;
+      tickingRef.current = false;
     };
+
+    const handleScroll = () => {
+      if (!tickingRef.current) {
+        tickingRef.current = true;
+        window.requestAnimationFrame(updateNavbarState);
+      }
+    };
+
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const closeMobile = () => setMobileOpen(false);
+  useEffect(() => {
+    setMobileOpen(false);
+    setHiddenOnScroll(false);
+  }, [pathname]);
+
+  const shouldHide = hiddenOnScroll && !mobileOpen;
 
   return (
-    <header
-      className={`sticky top-0 z-40 w-full transition-colors duration-200 ${
+    <motion.header
+      initial={{ y: -20, opacity: 0 }}
+      animate={{
+        y: shouldHide ? '-110%' : '0%',
+        opacity: 1,
+      }}
+      transition={{
+        y: {
+          duration: 0.52,
+          ease: [0.22, 1, 0.36, 1],
+        },
+        opacity: {
+          duration: 0.35,
+        },
+      }}
+      style={{ willChange: 'transform' }}
+      aria-hidden={shouldHide}
+      className={`sticky top-0 z-40 w-full transition-[background-color,border-color,box-shadow] duration-300 ${
+        shouldHide ? 'pointer-events-none' : 'pointer-events-auto'
+      } ${
         scrolled
-          ? 'bg-white/95 backdrop-blur-md border-b border-[rgba(31,30,28,0.1)]'
-          : 'bg-white/92 backdrop-blur-sm border-b border-[rgba(31,30,28,0.06)]'
+          ? 'bg-white/95 backdrop-blur-md border-b border-[rgba(198,161,91,0.4)] shadow-[0_12px_32px_-16px_rgba(31,30,28,0.22)]'
+          : 'bg-white/95 backdrop-blur-sm border-b border-[rgba(31,30,28,0.08)]'
       }`}
     >
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between gap-8">
-          {/* Zone 1: Brand Wordmark & Original Emblem */}
-          <Link
-            to="/"
-            onClick={closeMobile}
-            className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6A15B] shrink-0"
-            aria-label="Marjani Home"
-          >
-            <BrandLogo size="md" />
-          </Link>
+        <div className="flex h-16 items-center justify-between gap-4 sm:gap-8">
+          {/* Left Zone: Brand Wordmark & Emblem */}
+          <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+            <Link
+              to="/"
+              onClick={() => setMobileOpen(false)}
+              className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6A15B] shrink-0 block"
+              aria-label="Marjani Home"
+            >
+              <BrandLogo size="md" />
+            </Link>
+          </motion.div>
 
-          {/* Zone 2: Separate Page Links */}
+          {/* Center Zone: Primary Page Links */}
           <nav
             aria-label="Primary navigation"
             className="hidden md:flex items-center gap-8"
@@ -54,72 +123,178 @@ export default function Navbar({ cartCount, onOpenCart }) {
                 key={link.to}
                 to={link.to}
                 end={link.to === '/'}
-                className={({ isActive }) =>
-                  `marjani-nav-link text-sm font-medium tracking-wide whitespace-nowrap shrink-0 py-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6A15B] ${
-                    isActive
-                      ? 'text-[#1F1E1C] border-b border-[#C6A15B]'
-                      : 'text-[#5C5852]'
-                  }`
-                }
+                className="relative py-2 text-sm font-medium tracking-wide whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6A15B]"
               >
-                {link.label}
+                {({ isActive }) => (
+                  <motion.span
+                    whileHover={{ y: -1 }}
+                    transition={{ duration: 0.16 }}
+                    className={`inline-block transition-colors duration-200 ${
+                      isActive
+                        ? 'text-[#1F1E1C]'
+                        : 'text-[#5C5852] hover:text-[#1F1E1C]'
+                    }`}
+                  >
+                    {link.label}
+                    {isActive && (
+                      <motion.span
+                        layoutId="marjani-nav-active"
+                        transition={{
+                          type: 'spring',
+                          stiffness: 380,
+                          damping: 32,
+                        }}
+                        className="absolute inset-x-0 -bottom-0.5 h-[2px] bg-[#C6A15B]"
+                      />
+                    )}
+                  </motion.span>
+                )}
               </NavLink>
             ))}
           </nav>
 
-          {/* Zone 3: Shopping Bag + Mobile Menu */}
-          <div className="flex items-center gap-3 shrink-0">
-            <button
+          {/* Right Zone: Search, Favorites, Bag & Mobile Menu Toggle */}
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+            {onOpenSearch && (
+              <motion.button
+                type="button"
+                onClick={onOpenSearch}
+                whileHover={{ y: -1 }}
+                whileTap={{ scale: 0.94 }}
+                aria-label="Search boutique catalog"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-[rgba(31,30,28,0.14)] bg-white text-[#1F1E1C] transition-colors hover:border-[#C6A15B] hover:bg-[#FAF8F4] cursor-pointer"
+              >
+                <Search className="h-4 w-4 text-[#5C5852]" strokeWidth={1.75} />
+              </motion.button>
+            )}
+
+            {onOpenWishlist && (
+              <motion.button
+                type="button"
+                onClick={onOpenWishlist}
+                whileHover={{ y: -1 }}
+                whileTap={{ scale: 0.94 }}
+                aria-label={`Open saved favorites, ${wishlistCount} items`}
+                className="relative inline-flex h-10 w-10 items-center justify-center rounded-sm border border-[rgba(31,30,28,0.14)] bg-white text-[#1F1E1C] transition-colors hover:border-[#C6A15B] hover:bg-[#FAF8F4] cursor-pointer"
+              >
+                <Heart
+                  className={`h-4 w-4 ${
+                    wishlistCount > 0
+                      ? 'fill-[#9F3A2F] text-[#9F3A2F]'
+                      : 'text-[#5C5852]'
+                  }`}
+                  strokeWidth={1.75}
+                />
+                {wishlistCount > 0 && (
+                  <span className="absolute -right-1 -top-1 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#233D3D] px-1 text-[10px] font-semibold tabular-nums text-white">
+                    {wishlistCount}
+                  </span>
+                )}
+              </motion.button>
+            )}
+
+            <motion.button
+              key={`bag-btn-${bagBumpKey}`}
               type="button"
               onClick={onOpenCart}
+              initial={bagBumpKey > 0 ? { rotate: 0, scale: 1 } : false}
+              animate={
+                bagBumpKey > 0
+                  ? {
+                      rotate: [0, -8, 8, -4, 0],
+                      scale: [1, 1.12, 0.98, 1.04, 1],
+                    }
+                  : { rotate: 0, scale: 1 }
+              }
+              transition={{ duration: 0.48, ease: [0.16, 1, 0.3, 1] }}
+              whileHover={{ y: -1 }}
+              whileTap={{ scale: 0.96 }}
               aria-label={`Open shopping bag, ${cartCount} items`}
-              className="inline-flex items-center gap-2 rounded-sm border border-[rgba(31,30,28,0.16)] bg-white px-4 py-2 text-sm font-medium text-[#1F1E1C] transition-colors duration-150 hover:border-[#C6A15B] hover:bg-[#FAF8F4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6A15B] whitespace-nowrap shrink-0 cursor-pointer"
+              className="relative inline-flex items-center gap-2 rounded-sm border border-[rgba(31,30,28,0.16)] bg-white px-3.5 sm:px-4 h-10 text-sm font-medium text-[#1F1E1C] transition-colors duration-150 hover:border-[#C6A15B] hover:bg-[#FAF8F4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6A15B] whitespace-nowrap shrink-0 cursor-pointer"
             >
+              {bagBumpKey > 0 && (
+                <motion.span
+                  key={`pop-${bagBumpKey}`}
+                  initial={{ opacity: 1, y: 0, scale: 0.7 }}
+                  animate={{ opacity: 0, y: -18, scale: 1.15 }}
+                  transition={{ duration: 0.75, ease: 'easeOut' }}
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-2 right-1 rounded-full bg-[#C6A15B] px-1.5 py-0.5 text-[9px] font-bold text-[#1F1E1C]"
+                >
+                  +1
+                </motion.span>
+              )}
               <ShoppingBag className="h-4 w-4 text-[#967534]" strokeWidth={1.75} />
-              <span>Bag</span>
-              <span className="tabular-nums text-[#5C5852]">({cartCount})</span>
-            </button>
+              <span className="hidden sm:inline">Bag</span>
+              <AnimatePresence mode="popLayout" initial={false}>
+                <motion.span
+                  key={cartCount}
+                  initial={{ scale: 0.7, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  exit={{ scale: 0.7, opacity: 0 }}
+                  transition={{ type: 'spring', stiffness: 450, damping: 24 }}
+                  className="tabular-nums text-[#233D3D] font-semibold"
+                >
+                  ({cartCount})
+                </motion.span>
+              </AnimatePresence>
+            </motion.button>
 
-            <button
+            <motion.button
               type="button"
+              whileTap={{ scale: 0.94 }}
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-expanded={mobileOpen}
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
               className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-sm border border-[rgba(31,30,28,0.14)] text-[#1F1E1C] hover:bg-[#FAF8F4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6A15B] cursor-pointer"
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </button>
+            </motion.button>
           </div>
         </div>
       </div>
 
-      {/* Responsive Mobile Navigation Panel */}
-      {mobileOpen && (
-        <div className="md:hidden border-t border-[rgba(31,30,28,0.08)] bg-white px-4 py-4">
-          <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
-            {NAV_LINKS.map((link) => (
-              <NavLink
-                key={link.to}
-                to={link.to}
-                end={link.to === '/'}
-                onClick={closeMobile}
-                className={({ isActive }) =>
-                  `flex items-center justify-between px-3 py-3 text-base font-medium rounded-sm transition-colors ${
-                    isActive
-                      ? 'bg-[#FAF8F4] text-[#1F1E1C]'
-                      : 'text-[#5C5852] hover:bg-[#FAF8F4] hover:text-[#1F1E1C]'
-                  }`
-                }
-              >
-                <span>{link.label}</span>
-                <span className="text-[#C6A15B]" aria-hidden="true">
-                  →
-                </span>
-              </NavLink>
-            ))}
-          </nav>
-        </div>
-      )}
-    </header>
+      {/* Animated Responsive Mobile Navigation Drawer */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+            className="md:hidden overflow-hidden border-t border-[rgba(31,30,28,0.08)] bg-white"
+          >
+            <nav aria-label="Mobile navigation" className="px-4 py-4 flex flex-col gap-1">
+              {NAV_LINKS.map((link, idx) => (
+                <motion.div
+                  key={link.to}
+                  initial={{ x: -12, opacity: 0 }}
+                  animate={{ x: 0, opacity: 1 }}
+                  transition={{ delay: idx * 0.05, duration: 0.22 }}
+                >
+                  <NavLink
+                    to={link.to}
+                    end={link.to === '/'}
+                    onClick={() => setMobileOpen(false)}
+                    className={({ isActive }) =>
+                      `flex items-center justify-between px-3 py-3 text-base font-medium rounded-sm transition-colors ${
+                        isActive
+                          ? 'bg-[#FAF8F4] text-[#1F1E1C] border-b border-[#C6A15B]'
+                          : 'text-[#5C5852] hover:bg-[#FAF8F4] hover:text-[#1F1E1C]'
+                      }`
+                    }
+                  >
+                    <span>{link.label}</span>
+                    <span className="text-[#C6A15B]" aria-hidden="true">
+                      →
+                    </span>
+                  </NavLink>
+                </motion.div>
+              ))}
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.header>
   );
 }

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { motion } from 'motion/react';
 import { Check, Instagram, MapPin, MessageCircle, Send } from 'lucide-react';
 import { BRAND, INSTAGRAM_GALLERY } from '../data/products';
 
@@ -28,11 +29,17 @@ export default function ContactSection() {
   };
 
   return (
-    <section className="bg-[#FAF8F4] py-16 sm:py-20 lg:py-24">
+    <section className="bg-[#FAF8F4] py-16 sm:py-20 lg:py-24 overflow-hidden">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 space-y-20">
         {/* Top Row: Contact Form & Direct Studio Details */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          <div className="lg:col-span-5 space-y-6">
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-5 space-y-6"
+          >
             <p className="text-xs font-medium tracking-[0.22em] uppercase text-[#967534]">
               Shop at {BRAND.name}
             </p>
@@ -75,7 +82,9 @@ export default function ContactSection() {
             </div>
 
             <div className="pt-2">
-              <a
+              <motion.a
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.97 }}
                 href={BRAND.whatsappUrl}
                 target="_blank"
                 rel="noreferrer"
@@ -83,15 +92,21 @@ export default function ContactSection() {
               >
                 <MessageCircle className="h-4 w-4 text-[#C6A15B]" />
                 <span>Chat on WhatsApp</span>
-              </a>
+              </motion.a>
             </div>
-          </div>
+          </motion.div>
 
-          <div className="lg:col-span-7">
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.55, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-7"
+          >
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="bg-white border border-[rgba(31,30,28,0.1)] rounded-sm p-6 sm:p-8 space-y-5"
+              className="bg-white border border-[rgba(31,30,28,0.1)] rounded-sm p-6 sm:p-8 space-y-5 shadow-[0_18px_45px_-30px_rgba(31,30,28,0.2)]"
             >
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div className="space-y-1.5">
@@ -108,7 +123,7 @@ export default function ContactSection() {
                     value={formData.name}
                     onChange={handleChange}
                     placeholder="Amina Patel"
-                    className="w-full rounded-sm border border-[rgba(31,30,28,0.18)] bg-white px-3.5 py-2.5 text-sm text-[#1F1E1C] placeholder:text-[#8E8980] focus:border-[#C6A15B] focus:outline-none"
+                    className="w-full rounded-sm border border-[rgba(31,30,28,0.18)] bg-white px-3.5 py-2.5 text-sm text-[#1F1E1C] placeholder:text-[#8E8980] focus:border-[#C6A15B] focus:outline-none transition-colors"
                   />
                 </div>
 
@@ -126,7 +141,7 @@ export default function ContactSection() {
                     value={formData.email}
                     onChange={handleChange}
                     placeholder="you@example.com"
-                    className="w-full rounded-sm border border-[rgba(31,30,28,0.18)] bg-white px-3.5 py-2.5 text-sm text-[#1F1E1C] placeholder:text-[#8E8980] focus:border-[#C6A15B] focus:outline-none"
+                    className="w-full rounded-sm border border-[rgba(31,30,28,0.18)] bg-white px-3.5 py-2.5 text-sm text-[#1F1E1C] placeholder:text-[#8E8980] focus:border-[#C6A15B] focus:outline-none transition-colors"
                   />
                 </div>
               </div>
@@ -145,7 +160,7 @@ export default function ContactSection() {
                   value={formData.message}
                   onChange={handleChange}
                   placeholder="Tell us the item, color, or size you are inquiring about..."
-                  className="w-full rounded-sm border border-[rgba(31,30,28,0.18)] bg-white px-3.5 py-2.5 text-sm text-[#1F1E1C] placeholder:text-[#8E8980] focus:border-[#C6A15B] focus:outline-none resize-y"
+                  className="w-full rounded-sm border border-[rgba(31,30,28,0.18)] bg-white px-3.5 py-2.5 text-sm text-[#1F1E1C] placeholder:text-[#8E8980] focus:border-[#C6A15B] focus:outline-none resize-y transition-colors"
                 />
               </div>
 
@@ -156,7 +171,9 @@ export default function ContactSection() {
               )}
 
               {submitted && (
-                <div
+                <motion.div
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
                   role="status"
                   className="flex items-center gap-2 rounded-sm bg-[#FAF8F4] border border-[rgba(198,161,91,0.45)] px-4 py-3 text-sm text-[#1F1E1C]"
                 >
@@ -164,25 +181,33 @@ export default function ContactSection() {
                   <span>
                     Thank you for writing to Marjani. For immediate assistance, message us on WhatsApp at {BRAND.whatsappDisplay}.
                   </span>
-                </div>
+                </motion.div>
               )}
 
               <div className="flex items-center justify-end">
-                <button
+                <motion.button
+                  whileHover={{ y: -2 }}
+                  whileTap={{ scale: 0.97 }}
                   type="submit"
                   className="inline-flex items-center gap-2 rounded-sm bg-[#1F1E1C] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#34312D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6A15B] cursor-pointer"
                 >
                   <Send className="h-3.5 w-3.5 text-[#C6A15B]" />
                   <span>Send Message</span>
-                </button>
+                </motion.button>
               </div>
             </form>
-          </div>
+          </motion.div>
         </div>
 
         {/* Bottom Row: Instagram Lookbook Strip */}
         <div className="pt-12 border-t border-[rgba(31,30,28,0.1)] space-y-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.5 }}
+            className="flex flex-col sm:flex-row sm:items-end justify-between gap-4"
+          >
             <div>
               <p className="text-xs font-medium tracking-[0.22em] uppercase text-[#967534]">
                 Follow Along
@@ -201,27 +226,34 @@ export default function ContactSection() {
               <Instagram className="h-4 w-4 text-[#967534]" />
               <span>Follow {BRAND.instagramHandle}</span>
             </a>
-          </div>
+          </motion.div>
 
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            {INSTAGRAM_GALLERY.map((post) => (
-              <a
+            {INSTAGRAM_GALLERY.map((post, idx) => (
+              <motion.a
                 key={post.id}
                 href={BRAND.instagramUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="group relative aspect-[3/4] overflow-hidden rounded-sm bg-[#F2EDE4] border border-[rgba(31,30,28,0.08)] block"
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: idx * 0.08 }}
+                whileHover={{ y: -5 }}
+                className="group relative aspect-[3/4] overflow-hidden rounded-sm bg-[#F2EDE4] border border-[rgba(31,30,28,0.08)] hover:border-[#C6A15B] transition-colors block"
               >
                 <img
                   src={post.image}
                   alt={post.caption}
                   referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.06]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-end p-4">
-                  <p className="text-xs text-white leading-snug">{post.caption}</p>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-250 flex items-end p-4">
+                  <p className="text-xs text-white leading-snug translate-y-1 group-hover:translate-y-0 transition-transform duration-250">
+                    {post.caption}
+                  </p>
                 </div>
-              </a>
+              </motion.a>
             ))}
           </div>
         </div>

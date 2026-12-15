@@ -1,75 +1,117 @@
 import { Link } from 'react-router-dom';
+import { motion } from 'motion/react';
 import { ArrowRight, MessageCircle } from 'lucide-react';
-import { BRAND, MEDIA_ASSETS } from '../data/products';
+import {
+  APPAREL_PRODUCTS,
+  BRAND,
+  CATEGORY_TILES,
+  PRODUCTS,
+} from '../data/products';
 import HeroSection from '../components/HeroSection';
+import BoutiqueProductCard from '../components/BoutiqueProductCard';
+import ReviewsSection from '../components/ReviewsSection';
 import WhyMarjaniSection from '../components/WhyMarjaniSection';
 
-const CURATED_HIGHLIGHTS = [
-  {
-    index: '01',
-    title: 'Traditional Afghani Dresses',
-    subtitle: 'Mirror-Work Yokes & Ornate Borders',
-    image: MEDIA_ASSETS.blackCoinAfghaniDress,
-    to: '/shop#afghani-dresses',
-  },
-  {
-    index: '02',
-    title: 'Festive Floral Ensembles',
-    subtitle: 'Hand-Finished Colors & Matching Sets',
-    image: MEDIA_ASSETS.emeraldAfghaniDress,
-    to: '/shop#afghani-dresses',
-  },
-  {
-    index: '03',
-    title: 'Fine Adornment & Pearls',
-    subtitle: '18k Gold Vermeil & Afghani Rings',
-    image: MEDIA_ASSETS.heroPoster,
-    to: '/shop#jewelry-collection',
-  },
-];
+export default function HomePage({
+  onReplayIntro,
+  onAddToCart,
+  onInspectProduct,
+  wishlistIds = [],
+  onToggleWishlist,
+}) {
+  const tickerPhrases = [
+    'Made for Every Beautiful You',
+    'Surrey, BC, Canada',
+    'Traditional Afghani Dresses',
+    'Velvet 3-Piece Pre-Orders',
+    'Handmade Afghani Statement Rings',
+    `Orders via WhatsApp ${BRAND.whatsappDisplay}`,
+  ];
 
-const DIRECTORY_CARDS = [
-  {
-    index: '01',
-    title: 'Shop Velvet & Jewelry',
-    description:
-      'Explore limited pre-order Velvet 3-Piece Suits, traditional Afghani dresses, handmade rings, and gold vermeil pieces.',
-    cta: 'Visit Shop',
-    to: '/shop',
-  },
-  {
-    index: '02',
-    title: 'The Story Behind Marjani',
-    description:
-      'Discover how rare ocean coral inspired our slow craftsmanship philosophy and one-of-a-kind creations.',
-    cta: 'Read Our Story',
-    to: '/about',
-  },
-  {
-    index: '03',
-    title: 'Orders & Concierge',
-    description:
-      'Message us on WhatsApp (+1 604-719-1321) in Surrey, BC or follow @MarjaniOfficial for upcoming drops.',
-    cta: 'Contact Us',
-    to: '/contact',
-  },
-];
+  const signatureGrid = [
+    ...APPAREL_PRODUCTS.slice(0, 4),
+    ...PRODUCTS.slice(0, 4),
+  ];
 
-export default function HomePage({ onReplayIntro }) {
   return (
     <div className="marjani-page-enter">
+      {/* Slim Editorial Marquee Strip */}
+      <div className="bg-[#FAF8F4] border-b border-[rgba(31,30,28,0.08)] overflow-hidden py-2">
+        <div className="marjani-ticker-track flex items-center gap-10 text-[11px] tracking-[0.16em] uppercase text-[#5C5852]">
+          {[...tickerPhrases, ...tickerPhrases].map((phrase, idx) => (
+            <span key={idx} className="inline-flex items-center gap-10 whitespace-nowrap">
+              <span>{phrase}</span>
+              <span className="text-[#C6A15B]" aria-hidden="true">
+                ✦
+              </span>
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* Stacked Full-Bleed Hero Banners (sowears.net Lookbook Style) */}
       <HeroSection onReplayIntro={onReplayIntro} />
 
-      {/* Curated Collections Visual Preview */}
+      {/* 8-Product Signature Boutique Grid with Swatches & Hovers */}
+      <section className="bg-white border-b border-[rgba(31,30,28,0.08)] py-16 sm:py-20">
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 space-y-12">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            className="text-center space-y-2 max-w-xl mx-auto"
+          >
+            <p className="text-xs font-medium tracking-[0.22em] uppercase text-[#967534]">
+              Signature Pieces
+            </p>
+            <h2 className="font-display text-3xl sm:text-4xl font-medium text-[#1F1E1C]">
+              New Arrivals &amp; Favorites
+            </h2>
+          </motion.div>
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-8">
+            {signatureGrid.map((item, idx) => (
+              <BoutiqueProductCard
+                key={item.id}
+                item={item}
+                index={idx}
+                isWishlisted={wishlistIds.includes(item.id)}
+                onToggleWishlist={onToggleWishlist}
+                onAddToCart={onAddToCart}
+                onInspectProduct={onInspectProduct}
+              />
+            ))}
+          </div>
+
+          <div className="text-center pt-2">
+            <motion.div
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.98 }}
+              className="inline-block"
+            >
+              <Link
+                to="/shop"
+                className="inline-flex items-center gap-2 rounded-sm bg-[#233D3D] px-8 py-3.5 text-xs font-medium tracking-[0.16em] uppercase text-white hover:bg-[#1B3030] transition-colors"
+              >
+                <span>Explore Full Collection (12 Pieces)</span>
+                <ArrowRight className="h-3.5 w-3.5 text-[#C6A15B]" />
+              </Link>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Shop by Category 4-Tile Strip */}
       <section className="bg-[#FAF8F4] border-b border-[rgba(31,30,28,0.08)] py-16 sm:py-20">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-2">
               <p className="text-xs font-medium tracking-[0.22em] uppercase text-[#967534]">
-                Featured Worlds
+                Browse by Style
               </p>
               <h2 className="font-display text-3xl sm:text-4xl font-medium text-[#1F1E1C]">
-                Crafted in Rich Color &amp; Detail
+                Shop by Category
               </h2>
             </div>
 
@@ -77,49 +119,65 @@ export default function HomePage({ onReplayIntro }) {
               to="/shop"
               className="inline-flex items-center gap-2 text-sm font-medium text-[#233D3D] hover:text-[#967534] transition-colors whitespace-nowrap shrink-0"
             >
-              <span>Browse Full Shop</span>
+              <span>View Full Catalog</span>
               <ArrowRight className="h-4 w-4 text-[#C6A15B]" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-            {CURATED_HIGHLIGHTS.map((item) => (
-              <Link
-                key={item.title}
-                to={item.to}
-                className="marjani-product-card group bg-white border border-[rgba(31,30,28,0.08)] rounded-sm overflow-hidden"
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+            {CATEGORY_TILES.map((cat, idx) => (
+              <motion.div
+                key={cat.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{
+                  duration: 0.5,
+                  delay: idx * 0.08,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                whileHover={{ y: -5 }}
               >
-                <div className="aspect-[3/4] w-full overflow-hidden bg-[#F2EDE4]">
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    referrerPolicy="no-referrer"
-                    className="h-full w-full object-cover object-top"
-                  />
-                </div>
-                <div className="p-5 flex items-center justify-between gap-3">
-                  <div>
-                    <p className="text-[11px] font-medium text-[#967534] tabular-nums mb-1">
-                      {item.index}.
-                    </p>
-                    <h3 className="font-display text-xl font-medium text-[#1F1E1C] group-hover:text-[#967534] transition-colors">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs text-[#5C5852] mt-0.5">
-                      {item.subtitle}
-                    </p>
+                <Link
+                  to={`/shop?category=${encodeURIComponent(cat.id)}`}
+                  className="group bg-white border border-[rgba(31,30,28,0.08)] hover:border-[#C6A15B]/70 overflow-hidden flex flex-col transition-all duration-300 hover:shadow-[0_18px_36px_-20px_rgba(31,30,28,0.22)]"
+                >
+                  <div className="aspect-[3/4] w-full overflow-hidden bg-[#F2EDE4]">
+                    <img
+                      src={cat.image}
+                      alt={cat.title}
+                      referrerPolicy="no-referrer"
+                      className="h-full w-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
+                    />
                   </div>
-                  <ArrowRight className="h-4 w-4 text-[#C6A15B] shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
-                </div>
-              </Link>
+
+                  <div className="p-4 sm:p-5 flex items-center justify-between gap-2 border-t border-[rgba(31,30,28,0.06)]">
+                    <div className="min-w-0">
+                      <h3 className="font-display text-lg sm:text-xl font-medium text-[#1F1E1C] group-hover:text-[#967534] transition-colors truncate">
+                        {cat.title}
+                      </h3>
+                      <p className="text-xs text-[#5C5852] truncate mt-0.5">
+                        {cat.subtitle}
+                      </p>
+                    </div>
+                    <ArrowRight className="h-4 w-4 text-[#C6A15B] shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
+                  </div>
+                </Link>
+              </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Deep Teal Brand Manifesto Band (Inspired by Marjani Logo Palette) */}
+      {/* Deep Teal Craftsmanship Ethos Band */}
       <section className="bg-[#233D3D] text-[#FAF8F4] py-16 sm:py-20 border-b border-[rgba(198,161,91,0.25)]">
-        <div className="mx-auto max-w-[960px] px-4 sm:px-6 lg:px-8 text-center space-y-6">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="mx-auto max-w-[960px] px-4 sm:px-6 lg:px-8 text-center space-y-6"
+        >
           <div className="marjani-ornament justify-center" aria-hidden="true">
             <span className="inline-block h-2 w-2 rotate-45 border border-[#C6A15B]" />
           </div>
@@ -150,40 +208,10 @@ export default function HomePage({ onReplayIntro }) {
               <span>Order via WhatsApp {BRAND.whatsappDisplay}</span>
             </a>
           </div>
-        </div>
+        </motion.div>
       </section>
 
-      {/* Explore Separate Pages Strip */}
-      <section className="bg-white border-b border-[rgba(31,30,28,0.08)] py-16 sm:py-20">
-        <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-            {DIRECTORY_CARDS.map((card) => (
-              <Link
-                key={card.to}
-                to={card.to}
-                className="group flex flex-col justify-between bg-[#FAF8F4] border border-[rgba(31,30,28,0.08)] rounded-sm p-7 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C6A15B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6A15B]"
-              >
-                <div className="space-y-3">
-                  <span className="block font-display text-xl font-medium text-[#967534] tabular-nums">
-                    {card.index}.
-                  </span>
-                  <h2 className="font-display text-2xl font-medium text-[#1F1E1C] group-hover:text-[#967534] transition-colors">
-                    {card.title}
-                  </h2>
-                  <p className="text-sm leading-relaxed text-[#5C5852]">
-                    {card.description}
-                  </p>
-                </div>
-
-                <div className="pt-6 mt-6 border-t border-[rgba(31,30,28,0.08)] flex items-center justify-between text-xs font-medium tracking-wide text-[#233D3D]">
-                  <span>{card.cta}</span>
-                  <ArrowRight className="h-4 w-4 text-[#C6A15B] transition-transform duration-200 group-hover:translate-x-1" />
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ReviewsSection />
 
       <WhyMarjaniSection />
     </div>

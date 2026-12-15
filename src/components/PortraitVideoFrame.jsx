@@ -12,10 +12,12 @@ export default function PortraitVideoFrame({
   title,
   autoPlayMuted = true,
   showNativeControls = false,
+  compactControls = false,
+  loopEndSec,
   maxWidthClass = 'max-w-[360px] sm:max-w-[400px] lg:max-w-[420px]',
 }) {
   const videoRef = useRef(null);
-  const [videoRatio, setVideoRatio] = useState('9 / 16');
+  const [videoRatio, setVideoRatio] = useState('478 / 850');
   const [isPlaying, setIsPlaying] = useState(autoPlayMuted);
   const [isMuted, setIsMuted] = useState(true);
 
@@ -26,7 +28,19 @@ export default function PortraitVideoFrame({
     }
   };
 
-  const togglePlay = () => {
+  const handleTimeUpdate = () => {
+    const el = videoRef.current;
+    if (!el || !loopEndSec) return;
+    if (el.currentTime >= loopEndSec) {
+      el.currentTime = 0;
+      if (!el.paused) {
+        el.play().catch(() => {});
+      }
+    }
+  };
+
+  const togglePlay = (e) => {
+    e.stopPropagation();
     const el = videoRef.current;
     if (!el) return;
     if (el.paused) {
@@ -38,7 +52,8 @@ export default function PortraitVideoFrame({
     }
   };
 
-  const toggleMute = () => {
+  const toggleMute = (e) => {
+    e.stopPropagation();
     const el = videoRef.current;
     if (!el) return;
     el.muted = !el.muted;
@@ -63,28 +78,31 @@ export default function PortraitVideoFrame({
           controls={showNativeControls}
           aria-label={title}
           onLoadedMetadata={handleLoadedMetadata}
+          onTimeUpdate={handleTimeUpdate}
           onPlay={() => setIsPlaying(true)}
           onPause={() => setIsPlaying(false)}
           className="h-full w-full object-contain bg-[#FAF8F4] block"
         />
 
         {!showNativeControls && (
-          <div className="absolute right-3 top-3 flex items-center gap-2 z-10">
+          <div className="absolute right-3 top-3 flex items-center gap-1.5 z-10">
             <button
               type="button"
               onClick={togglePlay}
               aria-label={isPlaying ? `Pause ${title}` : `Play ${title}`}
-              className="inline-flex h-9 items-center gap-1.5 rounded-sm bg-white/92 px-3 text-xs font-medium text-[#1F1E1C] border border-[rgba(31,30,28,0.14)] shadow-sm transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6A15B] cursor-pointer"
+              className={`inline-flex items-center justify-center gap-1.5 rounded-sm bg-white/92 text-xs font-medium text-[#1F1E1C] border border-[rgba(31,30,28,0.14)] shadow-sm transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6A15B] cursor-pointer ${
+                compactControls ? 'h-8 w-8' : 'h-9 px-3'
+              }`}
             >
               {isPlaying ? (
                 <>
                   <Pause className="h-3.5 w-3.5" />
-                  <span>Pause</span>
+                  {!compactControls && <span>Pause</span>}
                 </>
               ) : (
                 <>
                   <Play className="h-3.5 w-3.5" />
-                  <span>Play</span>
+                  {!compactControls && <span>Play</span>}
                 </>
               )}
             </button>
@@ -93,7 +111,9 @@ export default function PortraitVideoFrame({
               type="button"
               onClick={toggleMute}
               aria-label={isMuted ? `Unmute ${title}` : `Mute ${title}`}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-sm bg-white/92 text-[#1F1E1C] border border-[rgba(31,30,28,0.14)] shadow-sm transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6A15B] cursor-pointer"
+              className={`inline-flex items-center justify-center rounded-sm bg-white/92 text-[#1F1E1C] border border-[rgba(31,30,28,0.14)] shadow-sm transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6A15B] cursor-pointer ${
+                compactControls ? 'h-8 w-8' : 'h-9 w-9'
+              }`}
             >
               {isMuted ? (
                 <VolumeX className="h-3.5 w-3.5" />

@@ -1,10 +1,17 @@
+import { motion } from 'motion/react';
 import { WHY_MARJANI_PILLARS } from '../data/products';
 
 export default function WhyMarjaniSection() {
   return (
     <section id="why-marjani" className="bg-white py-20 sm:py-24">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl space-y-3 pb-12">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          className="max-w-2xl space-y-3 pb-12"
+        >
           <p className="text-xs font-medium tracking-[0.22em] uppercase text-[#967534]">
             Our Promise
           </p>
@@ -14,13 +21,22 @@ export default function WhyMarjaniSection() {
           <p className="text-sm sm:text-base text-[#5C5852]">
             Every piece is guided by four enduring commitments to craft, comfort, and quiet beauty.
           </p>
-        </div>
+        </motion.div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-          {WHY_MARJANI_PILLARS.map((pillar) => (
-            <div
+          {WHY_MARJANI_PILLARS.map((pillar, idx) => (
+            <motion.div
               key={pillar.index}
-              className="flex flex-col justify-between p-6 sm:p-7 bg-[#FAF8F4] border border-[rgba(31,30,28,0.08)] rounded-sm space-y-5"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{
+                duration: 0.45,
+                delay: idx * 0.08,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              whileHover={{ y: -4 }}
+              className="flex flex-col justify-between p-6 sm:p-7 bg-[#FAF8F4] border border-[rgba(31,30,28,0.08)] rounded-sm space-y-5 transition-colors hover:border-[#C6A15B]/60"
             >
               <div className="space-y-3">
                 <span className="block font-display text-2xl font-medium text-[#967534] tabular-nums">
@@ -34,7 +50,7 @@ export default function WhyMarjaniSection() {
               <p className="text-sm leading-relaxed text-[#5C5852]">
                 {pillar.description}
               </p>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>
