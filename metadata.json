@@ -1,0 +1,6 @@
+{
+  "name": "Marjani",
+  "description": "Marjani — Fine jewelry and timeless adornment. Made for Every Beautiful You.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

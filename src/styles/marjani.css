@@ -1,0 +1,145 @@
+:root {
+  --marjani-bg: #ffffff;
+  --marjani-cream: #faf8f4;
+  --marjani-stone: #f2ede4;
+  --marjani-charcoal: #1f1e1c;
+  --marjani-muted: #5c5852;
+  --marjani-gold: #c6a15b;
+  --marjani-gold-deep: #967534;
+  --marjani-border: rgba(31, 30, 28, 0.1);
+  --marjani-border-gold: rgba(198, 161, 91, 0.35);
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ease-luxury: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--marjani-bg);
+  color: var(--marjani-charcoal);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background-color: var(--marjani-bg);
+  color: var(--marjani-charcoal);
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-sans-body {
+  font-family: var(--font-sans);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Subtle luxury hairline & hover transitions */
+.marjani-nav-link {
+  position: relative;
+  color: var(--marjani-muted);
+  transition: color 180ms var(--ease-luxury);
+}
+
+.marjani-nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1px;
+  background-color: var(--marjani-gold);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 220ms var(--ease-luxury);
+}
+
+.marjani-nav-link:hover,
+.marjani-nav-link:focus-visible {
+  color: var(--marjani-charcoal);
+}
+
+.marjani-nav-link:hover::after,
+.marjani-nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Product card lift & subtle image zoom */
+.marjani-product-card {
+  transition: transform 220ms var(--ease-luxury), box-shadow 220ms var(--ease-luxury);
+}
+
+.marjani-product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px -16px rgba(31, 30, 28, 0.14);
+}
+
+.marjani-product-card img {
+  transition: transform 550ms var(--ease-luxury);
+}
+
+.marjani-product-card:hover img {
+  transform: scale(1.035);
+}
+
+/* Gentle fade-in reveal */
+.marjani-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 650ms var(--ease-luxury), transform 650ms var(--ease-luxury);
+}
+
+.marjani-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Subtle Ken Burns motion for editorial video fallback */
+@keyframes marjaniKenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.045) translate3d(-0.5%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.marjani-ken-burns {
+  animation: marjaniKenBurns 18s ease-in-out infinite;
+}
+
+.marjani-ken-burns.is-paused {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marjani-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .marjani-ken-burns {
+    animation: none;
+  }
+  .marjani-product-card,
+  .marjani-product-card img {
+    transition: none;
+  }
+}
