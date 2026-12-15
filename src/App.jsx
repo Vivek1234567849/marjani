@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import IntroSplash from './components/IntroSplash';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import CartDrawer from './components/CartDrawer';
@@ -18,6 +19,7 @@ function ScrollToTop() {
 }
 
 export default function App() {
+  const [showIntro, setShowIntro] = useState(true);
   const [cartItems, setCartItems] = useState([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [inspectedProduct, setInspectedProduct] = useState(null);
@@ -79,6 +81,9 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
+
+      {showIntro && <IntroSplash onFinish={() => setShowIntro(false)} />}
+
       <div className="min-h-screen flex flex-col bg-white text-[#1F1E1C]">
         <Navbar
           cartCount={totalCount}
@@ -87,7 +92,10 @@ export default function App() {
 
         <main className="flex-1">
           <Routes>
-            <Route path="/" element={<HomePage />} />
+            <Route
+              path="/"
+              element={<HomePage onReplayIntro={() => setShowIntro(true)} />}
+            />
             <Route
               path="/shop"
               element={
@@ -99,11 +107,14 @@ export default function App() {
             />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/contact" element={<ContactPage />} />
-            <Route path="*" element={<HomePage />} />
+            <Route
+              path="*"
+              element={<HomePage onReplayIntro={() => setShowIntro(true)} />}
+            />
           </Routes>
         </main>
 
-        <Footer />
+        <Footer onReplayIntro={() => setShowIntro(true)} />
 
         <CartDrawer
           isOpen={isCartOpen}

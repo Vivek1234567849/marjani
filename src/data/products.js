@@ -11,6 +11,7 @@ export const BRAND = {
 
 export const MEDIA_ASSETS = {
   logoUrl: '/assets/aistudio/IMG-20261207-WA0014_128fcf6d.jpg',
+  introVideo: '/assets/aistudio/WhatsApp_Video_2026-12-15_at_11.58.27_PM_fb6bbb71.mp4',
   velvetLookbookVideo: '/assets/aistudio/VID_20261207_103616_336_31567e13.mp4',
   velvetSuitVideo: '/assets/aistudio/VID_20261207_103705_936_e26c0b75.mp4',
   afghaniRingsVideo: '/assets/aistudio/VID_20261207_103649_366_2de2b02b.mp4',

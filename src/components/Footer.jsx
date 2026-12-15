@@ -10,7 +10,7 @@ const FOOTER_LINKS = [
   { label: 'Contact', to: '/contact' },
 ];
 
-export default function Footer() {
+export default function Footer({ onReplayIntro }) {
   const year = new Date().getFullYear();
 
   return (
@@ -67,18 +67,29 @@ export default function Footer() {
 
         <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#5C5852]">
           <p>© {year} {BRAND.name}. All rights reserved.</p>
-          <p>
-            Orders &amp; Inquiries: WhatsApp{' '}
-            <a
-              href={BRAND.whatsappUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="text-[#1F1E1C] hover:text-[#967534] underline underline-offset-4"
-            >
-              {BRAND.whatsappDisplay}
-            </a>{' '}
-            · {BRAND.instagramHandle}
-          </p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <p>
+              Orders &amp; Inquiries: WhatsApp{' '}
+              <a
+                href={BRAND.whatsappUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="text-[#1F1E1C] hover:text-[#967534] underline underline-offset-4"
+              >
+                {BRAND.whatsappDisplay}
+              </a>{' '}
+              · {BRAND.instagramHandle}
+            </p>
+            {onReplayIntro && (
+              <button
+                type="button"
+                onClick={onReplayIntro}
+                className="text-[#967534] hover:text-[#1F1E1C] underline underline-offset-4 cursor-pointer"
+              >
+                Replay Intro
+              </button>
+            )}
+          </div>
         </div>
       </div>
     </footer>

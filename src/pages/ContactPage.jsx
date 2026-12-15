@@ -1,5 +1,9 @@
 import ContactSection from '../components/ContactSection';
 
 export default function ContactPage() {
-  return <ContactSection />;
+  return (
+    <div className="marjani-page-enter">
+      <ContactSection />
+    </div>
+  );
 }

@@ -28,24 +28,47 @@ export default function ShopPage({ onAddToCart, onInspectProduct }) {
   };
 
   return (
-    <>
+    <div className="marjani-page-enter">
       {/* Dedicated Shop Page Header */}
       <section className="bg-[#FAF8F4] border-b border-[rgba(31,30,28,0.08)] py-14 sm:py-16">
-        <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 space-y-3">
-          <p className="text-xs font-medium tracking-[0.22em] uppercase text-[#967534]">
-            Shop at Marjani · Surrey, BC, Canada
-          </p>
-          <h1 className="font-display text-4xl sm:text-5xl font-medium text-[#1F1E1C] text-balance">
-            Curated Releases &amp; Handmade Treasures
-          </h1>
-          <p className="text-base text-[#5C5852] max-w-2xl">
-            Discover our traditional Afghani dresses, limited Velvet 3-Piece Suits, handmade Afghani ghungroo rings, and fine gold vermeil pieces.
-          </p>
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div className="space-y-3">
+            <p className="text-xs font-medium tracking-[0.22em] uppercase text-[#967534]">
+              Shop at Marjani · Surrey, BC, Canada
+            </p>
+            <h1 className="font-display text-4xl sm:text-5xl font-medium text-[#1F1E1C] text-balance">
+              Curated Releases &amp; Handmade Treasures
+            </h1>
+            <p className="text-base text-[#5C5852] max-w-2xl">
+              Discover our traditional Afghani dresses, limited Velvet 3-Piece Suits, handmade Afghani ghungroo rings, and fine gold vermeil pieces.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <a
+              href="#afghani-dresses"
+              className="px-3.5 py-2 text-xs font-medium rounded-sm border border-[rgba(31,30,28,0.16)] bg-white text-[#1F1E1C] hover:border-[#C6A15B] transition-colors whitespace-nowrap"
+            >
+              Afghani Dresses
+            </a>
+            <a
+              href="#velvet-and-rings"
+              className="px-3.5 py-2 text-xs font-medium rounded-sm border border-[rgba(31,30,28,0.16)] bg-white text-[#1F1E1C] hover:border-[#C6A15B] transition-colors whitespace-nowrap"
+            >
+              Velvet &amp; Rings
+            </a>
+            <a
+              href="#jewelry-collection"
+              className="px-3.5 py-2 text-xs font-medium rounded-sm border border-[rgba(31,30,28,0.16)] bg-white text-[#1F1E1C] hover:border-[#C6A15B] transition-colors whitespace-nowrap"
+            >
+              Fine Jewelry
+            </a>
+          </div>
         </div>
       </section>
 
       {/* Traditional Afghani Dresses Section (Uploaded Storefront Photos) */}
-      <section className="bg-white border-b border-[rgba(31,30,28,0.08)] py-14 sm:py-16">
+      <section id="afghani-dresses" className="bg-white border-b border-[rgba(31,30,28,0.08)] py-14 sm:py-16">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="space-y-2 max-w-2xl">
             <p className="text-xs font-medium tracking-[0.22em] uppercase text-[#967534]">
@@ -170,7 +193,7 @@ export default function ShopPage({ onAddToCart, onInspectProduct }) {
       </section>
 
       {/* Featured Video Releases (Velvet 3-Piece Suit & Afghani Rings) */}
-      <section className="bg-[#FAF8F4] border-b border-[rgba(31,30,28,0.08)] py-14 sm:py-16">
+      <section id="velvet-and-rings" className="bg-[#FAF8F4] border-b border-[rgba(31,30,28,0.08)] py-14 sm:py-16">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="space-y-2 max-w-2xl">
             <p className="text-xs font-medium tracking-[0.22em] uppercase text-[#967534]">
@@ -288,6 +311,6 @@ export default function ShopPage({ onAddToCart, onInspectProduct }) {
         onAddToCart={onAddToCart}
         onInspectProduct={onInspectProduct}
       />
-    </>
+    </div>
   );
 }

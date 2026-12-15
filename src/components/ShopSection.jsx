@@ -23,7 +23,7 @@ export default function ShopSection({ onAddToCart, onInspectProduct }) {
   };
 
   return (
-    <section className="bg-white py-16 sm:py-20">
+    <section id="jewelry-collection" className="bg-white py-16 sm:py-20">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         {/* Section Header + Filter Controls */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[rgba(31,30,28,0.08)]">

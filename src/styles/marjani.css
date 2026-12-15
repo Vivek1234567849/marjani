@@ -3,6 +3,7 @@
   --marjani-cream: #faf8f4;
   --marjani-stone: #f2ede4;
   --marjani-charcoal: #1f1e1c;
+  --marjani-teal: #233d3d;
   --marjani-muted: #5c5852;
   --marjani-gold: #c6a15b;
   --marjani-gold-deep: #967534;
@@ -45,7 +46,23 @@ body {
   text-wrap: balance;
 }
 
-/* Subtle luxury hairline & hover transitions */
+/* Marjani Logo-Inspired Diamond Hairline Ornament */
+.marjani-ornament {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.marjani-ornament::before,
+.marjani-ornament::after {
+  content: '';
+  display: block;
+  width: 2.25rem;
+  height: 1px;
+  background-color: var(--marjani-gold);
+}
+
+/* Subtle luxury nav underline */
 .marjani-nav-link {
   position: relative;
   color: var(--marjani-muted);
@@ -77,65 +94,46 @@ body {
 
 /* Product card lift & subtle image zoom */
 .marjani-product-card {
-  transition: transform 220ms var(--ease-luxury), box-shadow 220ms var(--ease-luxury);
+  transition: transform 240ms var(--ease-luxury),
+    box-shadow 240ms var(--ease-luxury),
+    border-color 240ms var(--ease-luxury);
 }
 
 .marjani-product-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 14px 30px -16px rgba(31, 30, 28, 0.14);
+  border-color: rgba(198, 161, 91, 0.45);
+  box-shadow: 0 18px 36px -20px rgba(31, 30, 28, 0.16);
 }
 
 .marjani-product-card img {
-  transition: transform 550ms var(--ease-luxury);
+  transition: transform 600ms var(--ease-luxury);
 }
 
 .marjani-product-card:hover img {
   transform: scale(1.035);
 }
 
-/* Gentle fade-in reveal */
-.marjani-reveal {
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 650ms var(--ease-luxury), transform 650ms var(--ease-luxury);
-}
-
-.marjani-reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Subtle Ken Burns motion for editorial video fallback */
-@keyframes marjaniKenBurns {
-  0% {
-    transform: scale(1) translate3d(0, 0, 0);
+/* Smooth page enter fade */
+@keyframes marjaniPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
   }
-  50% {
-    transform: scale(1.045) translate3d(-0.5%, -0.8%, 0);
-  }
-  100% {
-    transform: scale(1) translate3d(0, 0, 0);
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-.marjani-ken-burns {
-  animation: marjaniKenBurns 18s ease-in-out infinite;
-}
-
-.marjani-ken-burns.is-paused {
-  animation-play-state: paused;
+.marjani-page-enter {
+  animation: marjaniPageEnter 500ms var(--ease-luxury) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .marjani-reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-  .marjani-ken-burns {
+  .marjani-page-enter {
     animation: none;
   }
   .marjani-product-card,
