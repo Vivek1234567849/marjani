@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { MotionConfig } from 'motion/react';
+import { CurrencyProvider } from './context/CurrencyContext';
+import { ThemeProvider } from './context/ThemeContext';
 import AnnouncementBar from './components/AnnouncementBar';
 import IntroSplash from './components/IntroSplash';
 import Navbar from './components/Navbar';
@@ -14,6 +16,7 @@ import ProductModal from './components/ProductModal';
 import SizeGuideModal from './components/SizeGuideModal';
 import HomePage from './pages/HomePage';
 import ShopPage from './pages/ShopPage';
+import ProductDetailPage from './pages/ProductDetailPage';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
 
@@ -161,13 +164,15 @@ export default function App() {
   const totalCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
-    <MotionConfig reducedMotion="user">
-      <BrowserRouter>
-        <ScrollToTop />
+    <ThemeProvider>
+      <CurrencyProvider>
+        <MotionConfig reducedMotion="user">
+          <BrowserRouter>
+            <ScrollToTop />
 
-        {showIntro && <IntroSplash onFinish={() => setShowIntro(false)} />}
+            {showIntro && <IntroSplash onFinish={() => setShowIntro(false)} />}
 
-        <div className="min-h-screen flex flex-col bg-white text-[#1F1E1C]">
+            <div className="min-h-screen flex flex-col bg-white dark:bg-[#0C0F10] text-[#1F1E1C] dark:text-[#F5F1E8] transition-colors duration-300">
           <AnnouncementBar />
 
           <Navbar
@@ -196,6 +201,18 @@ export default function App() {
                 path="/shop"
                 element={
                   <ShopPage
+                    onAddToCart={handleAddToCart}
+                    onInspectProduct={(product) => setInspectedProduct(product)}
+                    onOpenSizeGuide={() => setIsSizeGuideOpen(true)}
+                    wishlistIds={wishlistIds}
+                    onToggleWishlist={handleToggleWishlist}
+                  />
+                }
+              />
+              <Route
+                path="/product/:id"
+                element={
+                  <ProductDetailPage
                     onAddToCart={handleAddToCart}
                     onInspectProduct={(product) => setInspectedProduct(product)}
                     onOpenSizeGuide={() => setIsSizeGuideOpen(true)}
@@ -279,8 +296,10 @@ export default function App() {
             onDismiss={() => setAddedToastEvent(null)}
             onOpenCart={() => setIsCartOpen(true)}
           />
-        </div>
-      </BrowserRouter>
-    </MotionConfig>
+            </div>
+          </BrowserRouter>
+        </MotionConfig>
+      </CurrencyProvider>
+    </ThemeProvider>
   );
 }

@@ -56,37 +56,37 @@ export default function PromoOfferTab({ promoApplied, onApplyPromo }) {
               exit={{ opacity: 0, scale: 0.95, y: 12 }}
               transition={{ duration: 0.26, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-md rounded-sm bg-[#FAF8F4] border border-[rgba(198,161,91,0.55)] p-7 sm:p-8 shadow-2xl text-center space-y-5"
+              className="relative w-full max-w-md rounded-sm bg-[#FAF8F4] dark:bg-[#111718] border border-[rgba(198,161,91,0.55)] p-7 sm:p-8 shadow-2xl text-center space-y-5"
             >
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
                 aria-label="Close offer modal"
-                className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-sm text-[#5C5852] hover:bg-white hover:text-[#1F1E1C] cursor-pointer"
+                className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-sm text-[#5C5852] dark:text-[#B7B0A4] hover:bg-white dark:hover:bg-[#1B2425] hover:text-[#1F1E1C] dark:hover:text-white cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
 
-              <p className="text-[11px] font-medium tracking-[0.24em] uppercase text-[#967534]">
+              <p className="text-[11px] font-medium tracking-[0.24em] uppercase text-[#967534] dark:text-[#E6CB93]">
                 {BRAND.name} VIP Welcome
               </p>
 
-              <h3 className="font-display text-3xl sm:text-4xl font-medium text-[#1F1E1C]">
+              <h3 className="font-display text-3xl sm:text-4xl font-medium text-[#1F1E1C] dark:text-[#FAF8F4]">
                 {PROMO_OFFER.label}
               </h3>
 
-              <p className="text-sm leading-relaxed text-[#5C5852]">
+              <p className="text-sm leading-relaxed text-[#5C5852] dark:text-[#B7B0A4]">
                 {PROMO_OFFER.subtitle}
               </p>
 
-              <div className="bg-white border border-dashed border-[#C6A15B] rounded-sm py-3.5 px-4 flex items-center justify-between gap-3">
-                <span className="font-display text-xl tracking-[0.18em] font-semibold text-[#233D3D]">
+              <div className="bg-white dark:bg-[#161D1E] border border-dashed border-[#C6A15B] rounded-sm py-3.5 px-4 flex items-center justify-between gap-3">
+                <span className="font-display text-xl tracking-[0.18em] font-semibold text-[#233D3D] dark:text-[#E6CB93]">
                   {PROMO_OFFER.code}
                 </span>
                 <button
                   type="button"
                   onClick={handleCopyAndApply}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#967534] hover:text-[#1F1E1C] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#967534] dark:text-[#E6CB93] hover:text-[#1F1E1C] dark:hover:text-white cursor-pointer"
                 >
                   {copied ? (
                     <>
@@ -108,7 +108,7 @@ export default function PromoOfferTab({ promoApplied, onApplyPromo }) {
                   onApplyPromo(PROMO_OFFER.code);
                   setIsOpen(false);
                 }}
-                className="w-full rounded-sm bg-[#233D3D] px-6 py-3.5 text-xs font-medium tracking-[0.14em] uppercase text-white hover:bg-[#1B3030] transition-colors cursor-pointer"
+                className="w-full rounded-sm bg-[#233D3D] dark:bg-[#C6A15B] px-6 py-3.5 text-xs font-semibold tracking-[0.14em] uppercase text-white dark:text-[#141311] hover:bg-[#1B3030] dark:hover:bg-[#E4C78D] transition-colors cursor-pointer"
               >
                 {promoApplied
                   ? '10% Discount Active in Bag'

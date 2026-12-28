@@ -20,7 +20,7 @@ export default function AddToBagToast({ addedEvent, onDismiss, onOpenCart }) {
               stiffness: 420,
               damping: 26,
             }}
-            className="pointer-events-auto relative w-full max-w-[350px] overflow-hidden rounded-sm bg-white border border-[rgba(198,161,91,0.6)] shadow-[0_22px_50px_-16px_rgba(31,30,28,0.32)]"
+            className="pointer-events-auto relative w-full max-w-[350px] overflow-hidden rounded-sm bg-white dark:bg-[#141A1B] border border-[rgba(198,161,91,0.6)] shadow-[0_22px_50px_-16px_rgba(31,30,28,0.32)] dark:shadow-[0_24px_56px_-16px_rgba(0,0,0,0.8)]"
           >
             {/* Subtle Floating Golden Sparkles */}
             <motion.span
@@ -35,7 +35,7 @@ export default function AddToBagToast({ addedEvent, onDismiss, onOpenCart }) {
 
             <div className="p-3.5 flex items-center gap-3.5">
               {/* Mini Thumbnail with Cute Pop Badge */}
-              <div className="relative h-14 w-12 shrink-0 rounded-sm bg-[#FAF8F4] border border-[rgba(31,30,28,0.08)] overflow-hidden">
+              <div className="relative h-14 w-12 shrink-0 rounded-sm bg-[#FAF8F4] dark:bg-[#1B2425] border border-[rgba(31,30,28,0.08)] dark:border-white/10 overflow-hidden">
                 {addedEvent.videoSrc ? (
                   <video
                     src={addedEvent.videoSrc}
@@ -62,7 +62,7 @@ export default function AddToBagToast({ addedEvent, onDismiss, onOpenCart }) {
                     damping: 18,
                     delay: 0.08,
                   }}
-                  className="absolute -right-0.5 -bottom-0.5 inline-flex h-5 w-5 items-center justify-center rounded-tl-sm bg-[#233D3D] text-[#C6A15B]"
+                  className="absolute -right-0.5 -bottom-0.5 inline-flex h-5 w-5 items-center justify-center rounded-tl-sm bg-[#233D3D] dark:bg-[#C6A15B] text-[#C6A15B] dark:text-[#141311]"
                 >
                   <Check className="h-3 w-3" strokeWidth={2.5} />
                 </motion.span>
@@ -71,25 +71,25 @@ export default function AddToBagToast({ addedEvent, onDismiss, onOpenCart }) {
               {/* Text & Actions */}
               <div className="min-w-0 flex-1 space-y-1">
                 <div className="flex items-center justify-between gap-2">
-                  <p className="text-[10px] font-semibold tracking-[0.18em] uppercase text-[#967534]">
+                  <p className="text-[10px] font-semibold tracking-[0.18em] uppercase text-[#967534] dark:text-[#E6CB93]">
                     Added to {BRAND.name} Bag
                   </p>
                   <button
                     type="button"
                     onClick={onDismiss}
                     aria-label="Dismiss notification"
-                    className="text-[#8E8980] hover:text-[#1F1E1C] cursor-pointer"
+                    className="text-[#8E8980] hover:text-[#1F1E1C] dark:hover:text-white cursor-pointer"
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
                 </div>
 
-                <p className="font-display text-base font-medium text-[#1F1E1C] truncate">
+                <p className="font-display text-base font-medium text-[#1F1E1C] dark:text-[#FAF8F4] truncate">
                   {addedEvent.name}
                 </p>
 
                 <div className="flex items-center justify-between gap-2 pt-0.5">
-                  <span className="text-[11px] text-[#5C5852] truncate">
+                  <span className="text-[11px] text-[#5C5852] dark:text-[#B7B0A4] truncate">
                     {addedEvent.variant}
                   </span>
 
@@ -99,7 +99,7 @@ export default function AddToBagToast({ addedEvent, onDismiss, onOpenCart }) {
                       onDismiss();
                       onOpenCart();
                     }}
-                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#233D3D] hover:text-[#967534] whitespace-nowrap shrink-0 cursor-pointer"
+                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#233D3D] dark:text-[#E6CB93] hover:text-[#967534] dark:hover:text-white whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     <ShoppingBag className="h-3 w-3 text-[#C6A15B]" />
                     <span>View Bag</span>

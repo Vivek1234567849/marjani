@@ -30,7 +30,7 @@ export default function BrandLogo({ size = 'md', variant = 'lockup' }) {
         className={`${thumbHeight} w-auto object-contain rounded-[3px] border border-[rgba(198,161,91,0.35)] block shrink-0`}
       />
       <span
-        className={`font-display ${wordSize} font-semibold tracking-[0.06em] text-[#1F1E1C] leading-none`}
+        className={`font-display ${wordSize} font-semibold tracking-[0.06em] text-[#1F1E1C] dark:text-[#F5F1E8] leading-none transition-colors`}
       >
         {BRAND.name}
       </span>

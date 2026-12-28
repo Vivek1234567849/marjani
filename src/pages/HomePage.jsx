@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { ArrowRight, MessageCircle } from 'lucide-react';
 import {
+  ALL_CATALOG_ITEMS,
   APPAREL_PRODUCTS,
   BRAND,
   CATEGORY_TILES,
@@ -36,8 +37,8 @@ export default function HomePage({
   return (
     <div className="marjani-page-enter">
       {/* Slim Editorial Marquee Strip */}
-      <div className="bg-[#FAF8F4] border-b border-[rgba(31,30,28,0.08)] overflow-hidden py-2">
-        <div className="marjani-ticker-track flex items-center gap-10 text-[11px] tracking-[0.16em] uppercase text-[#5C5852]">
+      <div className="bg-[#FAF8F4] dark:bg-[#111718] border-b border-[rgba(31,30,28,0.08)] dark:border-white/10 overflow-hidden py-2 transition-colors">
+        <div className="marjani-ticker-track flex items-center gap-10 text-[11px] tracking-[0.16em] uppercase text-[#5C5852] dark:text-[#C8C1B4]">
           {[...tickerPhrases, ...tickerPhrases].map((phrase, idx) => (
             <span key={idx} className="inline-flex items-center gap-10 whitespace-nowrap">
               <span>{phrase}</span>
@@ -49,11 +50,14 @@ export default function HomePage({
         </div>
       </div>
 
-      {/* Stacked Full-Bleed Hero Banners (sowears.net Lookbook Style) */}
-      <HeroSection onReplayIntro={onReplayIntro} />
+      {/* Interactive 3D Couture Showcase Hero + Watch & Shop Reels + Velvet Diptych */}
+      <HeroSection
+        onReplayIntro={onReplayIntro}
+        onInspectProduct={onInspectProduct}
+      />
 
-      {/* 8-Product Signature Boutique Grid with Swatches & Hovers */}
-      <section className="bg-white border-b border-[rgba(31,30,28,0.08)] py-16 sm:py-20">
+      {/* 8-Product Signature Boutique Grid with 3D Tilt & Swatches */}
+      <section className="bg-white dark:bg-[#0C0F10] border-b border-[rgba(31,30,28,0.08)] dark:border-white/10 py-16 sm:py-20 transition-colors">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 space-y-12">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -62,10 +66,10 @@ export default function HomePage({
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
             className="text-center space-y-2 max-w-xl mx-auto"
           >
-            <p className="text-xs font-medium tracking-[0.22em] uppercase text-[#967534]">
+            <p className="text-xs font-medium tracking-[0.22em] uppercase text-[#967534] dark:text-[#E6CB93]">
               Signature Pieces
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-medium text-[#1F1E1C]">
+            <h2 className="font-display text-3xl sm:text-4xl font-medium text-[#1F1E1C] dark:text-[#FAF8F4]">
               New Arrivals &amp; Favorites
             </h2>
           </motion.div>
@@ -92,10 +96,10 @@ export default function HomePage({
             >
               <Link
                 to="/shop"
-                className="inline-flex items-center gap-2 rounded-sm bg-[#233D3D] px-8 py-3.5 text-xs font-medium tracking-[0.16em] uppercase text-white hover:bg-[#1B3030] transition-colors"
+                className="inline-flex items-center gap-2 rounded-sm bg-[#233D3D] dark:bg-[#C6A15B] px-8 py-3.5 text-xs font-semibold tracking-[0.16em] uppercase text-white dark:text-[#141311] hover:bg-[#1B3030] dark:hover:bg-[#E4C78D] transition-colors"
               >
-                <span>Explore Full Collection (12 Pieces)</span>
-                <ArrowRight className="h-3.5 w-3.5 text-[#C6A15B]" />
+                <span>Explore Full Collection ({ALL_CATALOG_ITEMS.length} Pieces)</span>
+                <ArrowRight className="h-3.5 w-3.5 text-[#C6A15B] dark:text-[#141311]" />
               </Link>
             </motion.div>
           </div>
@@ -103,21 +107,21 @@ export default function HomePage({
       </section>
 
       {/* Shop by Category 4-Tile Strip */}
-      <section className="bg-[#FAF8F4] border-b border-[rgba(31,30,28,0.08)] py-16 sm:py-20">
+      <section className="bg-[#FAF8F4] dark:bg-[#111718] border-b border-[rgba(31,30,28,0.08)] dark:border-white/10 py-16 sm:py-20 transition-colors">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-2">
-              <p className="text-xs font-medium tracking-[0.22em] uppercase text-[#967534]">
+              <p className="text-xs font-medium tracking-[0.22em] uppercase text-[#967534] dark:text-[#E6CB93]">
                 Browse by Style
               </p>
-              <h2 className="font-display text-3xl sm:text-4xl font-medium text-[#1F1E1C]">
+              <h2 className="font-display text-3xl sm:text-4xl font-medium text-[#1F1E1C] dark:text-[#FAF8F4]">
                 Shop by Category
               </h2>
             </div>
 
             <Link
               to="/shop"
-              className="inline-flex items-center gap-2 text-sm font-medium text-[#233D3D] hover:text-[#967534] transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 text-sm font-medium text-[#233D3D] dark:text-[#E6CB93] hover:text-[#967534] dark:hover:text-white transition-colors whitespace-nowrap shrink-0"
             >
               <span>View Full Catalog</span>
               <ArrowRight className="h-4 w-4 text-[#C6A15B]" />
@@ -140,23 +144,25 @@ export default function HomePage({
               >
                 <Link
                   to={`/shop?category=${encodeURIComponent(cat.id)}`}
-                  className="group bg-white border border-[rgba(31,30,28,0.08)] hover:border-[#C6A15B]/70 overflow-hidden flex flex-col transition-all duration-300 hover:shadow-[0_18px_36px_-20px_rgba(31,30,28,0.22)]"
+                  className="group bg-white dark:bg-[#141A1B] border border-[rgba(31,30,28,0.08)] dark:border-white/10 hover:border-[#C6A15B]/70 overflow-hidden flex flex-col transition-all duration-300 hover:shadow-[0_18px_36px_-20px_rgba(31,30,28,0.22)] dark:hover:shadow-[0_20px_40px_-20px_rgba(0,0,0,0.75)]"
                 >
-                  <div className="aspect-[3/4] w-full overflow-hidden bg-[#F2EDE4]">
+                  <div className="aspect-[3/4] w-full overflow-hidden bg-[#F2EDE4] dark:bg-[#1B2425]">
                     <img
                       src={cat.image}
                       alt={cat.title}
+                      loading="lazy"
+                      decoding="async"
                       referrerPolicy="no-referrer"
-                      className="h-full w-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
+                      className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.05]"
                     />
                   </div>
 
-                  <div className="p-4 sm:p-5 flex items-center justify-between gap-2 border-t border-[rgba(31,30,28,0.06)]">
+                  <div className="p-4 sm:p-5 flex items-center justify-between gap-2 border-t border-[rgba(31,30,28,0.06)] dark:border-white/10">
                     <div className="min-w-0">
-                      <h3 className="font-display text-lg sm:text-xl font-medium text-[#1F1E1C] group-hover:text-[#967534] transition-colors truncate">
+                      <h3 className="font-display text-lg sm:text-xl font-medium text-[#1F1E1C] dark:text-[#FAF8F4] group-hover:text-[#967534] dark:group-hover:text-[#E6CB93] transition-colors truncate">
                         {cat.title}
                       </h3>
-                      <p className="text-xs text-[#5C5852] truncate mt-0.5">
+                      <p className="text-xs text-[#5C5852] dark:text-[#B7B0A4] truncate mt-0.5">
                         {cat.subtitle}
                       </p>
                     </div>

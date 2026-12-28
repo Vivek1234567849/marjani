@@ -14,7 +14,7 @@ export default function OurStorySection() {
   };
 
   return (
-    <section className="bg-[#FAF8F4] border-b border-[rgba(31,30,28,0.08)] py-16 sm:py-20 lg:py-24 overflow-hidden">
+    <section className="bg-[#FAF8F4] dark:bg-[#111718] border-b border-[rgba(31,30,28,0.08)] dark:border-white/10 py-16 sm:py-20 lg:py-24 overflow-hidden transition-colors">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
           {/* Left Portrait Frame — Opens Like a Book Cover Leaf */}
@@ -29,7 +29,7 @@ export default function OurStorySection() {
               transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
               style={{ transformOrigin: 'left center', transformStyle: 'preserve-3d' }}
               whileHover={{ y: -4 }}
-              className="w-full max-w-[380px] sm:max-w-[420px] mx-auto overflow-hidden rounded-sm border border-[rgba(198,161,91,0.45)] bg-white shadow-[0_26px_65px_-28px_rgba(31,30,28,0.25)] hover:border-[#C6A15B] transition-colors"
+              className="w-full max-w-[380px] sm:max-w-[420px] mx-auto overflow-hidden rounded-sm border border-[rgba(198,161,91,0.45)] bg-white dark:bg-[#141A1B] shadow-[0_26px_65px_-28px_rgba(31,30,28,0.25)] dark:shadow-[0_28px_68px_-24px_rgba(0,0,0,0.75)] hover:border-[#C6A15B] transition-colors"
             >
               <img
                 src={MEDIA_ASSETS.storyImage}
@@ -56,14 +56,14 @@ export default function OurStorySection() {
                   transformOrigin: 'bottom center',
                   transformStyle: 'preserve-3d',
                 }}
-                className="relative bg-white border border-[rgba(198,161,91,0.38)] border-b-[rgba(31,30,28,0.08)] rounded-t-sm px-6 sm:px-9 pt-7 pb-6 shadow-[0_14px_30px_-24px_rgba(31,30,28,0.2)]"
+                className="relative bg-white dark:bg-[#141A1B] border border-[rgba(198,161,91,0.38)] border-b-[rgba(31,30,28,0.08)] dark:border-b-white/10 rounded-t-sm px-6 sm:px-9 pt-7 pb-6 shadow-[0_14px_30px_-24px_rgba(31,30,28,0.2)]"
               >
                 <div className="flex items-start justify-between gap-4">
                   <div className="space-y-2.5">
-                    <p className="text-xs font-medium tracking-[0.24em] uppercase text-[#967534]">
+                    <p className="text-xs font-medium tracking-[0.24em] uppercase text-[#967534] dark:text-[#E6CB93]">
                       About Us · Marjani Letter
                     </p>
-                    <h1 className="font-display text-3xl sm:text-5xl font-medium leading-[1.08] text-[#1F1E1C] text-balance">
+                    <h1 className="font-display text-3xl sm:text-5xl font-medium leading-[1.08] text-[#1F1E1C] dark:text-[#FAF8F4] text-balance">
                       The Story Behind Marjani
                     </h1>
                   </div>
@@ -72,7 +72,7 @@ export default function OurStorySection() {
                     type="button"
                     onClick={handleReplayFold}
                     title="Replay paper unfold animation"
-                    className="inline-flex items-center gap-1.5 rounded-sm border border-[rgba(198,161,91,0.4)] bg-[#FAF8F4] px-3 py-1.5 text-[11px] font-medium text-[#967534] hover:border-[#C6A15B] hover:text-[#1F1E1C] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-sm border border-[rgba(198,161,91,0.4)] bg-[#FAF8F4] dark:bg-[#1B2425] px-3 py-1.5 text-[11px] font-medium text-[#967534] dark:text-[#E6CB93] hover:border-[#C6A15B] hover:text-[#1F1E1C] dark:hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     {isUnfolded ? (
                       <>
@@ -123,7 +123,7 @@ export default function OurStorySection() {
                   transformOrigin: 'top center',
                   transformStyle: 'preserve-3d',
                 }}
-                className="relative bg-white border-x border-b border-[rgba(198,161,91,0.38)] border-b-[rgba(31,30,28,0.08)] px-6 sm:px-9 py-6 shadow-[0_18px_36px_-24px_rgba(31,30,28,0.2)]"
+                className="relative bg-white dark:bg-[#141A1B] border-x border-b border-[rgba(198,161,91,0.38)] border-b-[rgba(31,30,28,0.08)] dark:border-b-white/10 px-6 sm:px-9 py-6 shadow-[0_18px_36px_-24px_rgba(31,30,28,0.2)]"
               >
                 {/* Top seam light highlight */}
                 <motion.div
@@ -134,10 +134,10 @@ export default function OurStorySection() {
                   className="pointer-events-none absolute inset-x-0 top-0 h-4 bg-gradient-to-b from-black/[0.05] to-transparent"
                 />
 
-                <div className="space-y-4 text-base leading-[1.78] text-[#5C5852]">
+                <div className="space-y-4 text-base leading-[1.78] text-[#5C5852] dark:text-[#C8C1B4]">
                   <p>
                     Our name comes from the ancient word for{' '}
-                    <em className="text-[#1F1E1C] font-medium">coral</em> — a rare,
+                    <em className="text-[#1F1E1C] dark:text-[#E6CB93] font-medium">coral</em> — a rare,
                     vibrant treasure found deep within the ocean. In nature, coral
                     takes time to grow into something beautiful, strong, and
                     entirely unique.
@@ -181,7 +181,7 @@ export default function OurStorySection() {
                   transformOrigin: 'top center',
                   transformStyle: 'preserve-3d',
                 }}
-                className="relative bg-[#FCFBF8] border-x border-b border-[rgba(198,161,91,0.42)] rounded-b-sm px-6 sm:px-9 py-6 shadow-[0_24px_50px_-24px_rgba(31,30,28,0.22)]"
+                className="relative bg-[#FCFBF8] dark:bg-[#182021] border-x border-b border-[rgba(198,161,91,0.42)] rounded-b-sm px-6 sm:px-9 py-6 shadow-[0_24px_50px_-24px_rgba(31,30,28,0.22)]"
               >
                 <motion.div
                   aria-hidden="true"
@@ -193,18 +193,18 @@ export default function OurStorySection() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div>
-                    <p className="font-display text-2xl font-medium text-[#1F1E1C]">
+                    <p className="font-display text-2xl font-medium text-[#1F1E1C] dark:text-[#FAF8F4]">
                       A Treasure of Nature
                     </p>
-                    <p className="text-sm text-[#5C5852] mt-1">
+                    <p className="text-sm text-[#5C5852] dark:text-[#B7B0A4] mt-1">
                       Inspired by rare ocean coral
                     </p>
                   </div>
                   <div>
-                    <p className="font-display text-2xl font-medium text-[#1F1E1C]">
+                    <p className="font-display text-2xl font-medium text-[#1F1E1C] dark:text-[#FAF8F4]">
                       Made with Love
                     </p>
-                    <p className="text-sm text-[#5C5852] mt-1">
+                    <p className="text-sm text-[#5C5852] dark:text-[#B7B0A4] mt-1">
                       Slow craftsmanship, never mass produced
                     </p>
                   </div>

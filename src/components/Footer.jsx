@@ -2,8 +2,10 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Check, Instagram, MapPin, MessageCircle } from 'lucide-react';
 import { BRAND, MEDIA_ASSETS } from '../data/products';
+import { useCurrency } from '../context/CurrencyContext';
 
 export default function Footer({ onReplayIntro, onOpenSizeGuide }) {
+  const { currency, setCurrency } = useCurrency();
   const year = new Date().getFullYear();
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
@@ -182,18 +184,45 @@ export default function Footer({ onReplayIntro, onOpenSizeGuide }) {
 
         <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#FAF8F4]/70">
           <p>© {year} {BRAND.name}. All rights reserved.</p>
-          <p>
-            Orders &amp; Inquiries: WhatsApp{' '}
-            <a
-              href={BRAND.whatsappUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="text-white hover:text-[#C6A15B] underline underline-offset-4"
+
+          <div className="flex flex-wrap items-center gap-4">
+            <div
+              className="inline-flex items-center border border-white/20 rounded-sm overflow-hidden"
+              role="group"
+              aria-label="Currency selector"
             >
-              {BRAND.whatsappDisplay}
-            </a>{' '}
-            · {BRAND.instagramHandle}
-          </p>
+              {['CAD', 'USD'].map((code) => {
+                const active = currency === code;
+                return (
+                  <button
+                    key={code}
+                    type="button"
+                    onClick={() => setCurrency(code)}
+                    className={`px-2.5 py-1 text-[10px] font-medium tracking-wider transition-colors cursor-pointer ${
+                      active
+                        ? 'bg-[#C6A15B] text-[#1F1E1C]'
+                        : 'text-[#FAF8F4]/80 hover:text-white'
+                    }`}
+                  >
+                    {code}
+                  </button>
+                );
+              })}
+            </div>
+
+            <p>
+              Orders &amp; Inquiries: WhatsApp{' '}
+              <a
+                href={BRAND.whatsappUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="text-white hover:text-[#C6A15B] underline underline-offset-4"
+              >
+                {BRAND.whatsappDisplay}
+              </a>{' '}
+              · {BRAND.instagramHandle}
+            </p>
+          </div>
         </div>
       </div>
     </footer>

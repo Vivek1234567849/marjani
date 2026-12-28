@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { Heart, Menu, Search, ShoppingBag, X } from 'lucide-react';
 import BrandLogo from './BrandLogo';
+import ThemeToggleButton from './ThemeToggleButton';
 
 const NAV_LINKS = [
   { label: 'Home', to: '/' },
@@ -95,12 +96,12 @@ export default function Navbar({
         shouldHide ? 'pointer-events-none' : 'pointer-events-auto'
       } ${
         scrolled
-          ? 'bg-white/95 backdrop-blur-md border-b border-[rgba(198,161,91,0.4)] shadow-[0_12px_32px_-16px_rgba(31,30,28,0.22)]'
-          : 'bg-white/95 backdrop-blur-sm border-b border-[rgba(31,30,28,0.08)]'
+          ? 'bg-white/98 dark:bg-[#0E1314]/98 border-b border-[rgba(198,161,91,0.4)] shadow-[0_12px_32px_-16px_rgba(31,30,28,0.22)] dark:shadow-[0_12px_32px_-16px_rgba(0,0,0,0.65)]'
+          : 'bg-white dark:bg-[#0C0F10] border-b border-[rgba(31,30,28,0.08)] dark:border-[rgba(245,241,232,0.1)]'
       }`}
     >
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between gap-4 sm:gap-8">
+      <div className="mx-auto max-w-[1260px] px-4 sm:px-6 lg:px-8">
+        <div className="flex h-16 items-center justify-between gap-3 sm:gap-6">
           {/* Left Zone: Brand Wordmark & Emblem */}
           <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
             <Link
@@ -116,7 +117,7 @@ export default function Navbar({
           {/* Center Zone: Primary Page Links */}
           <nav
             aria-label="Primary navigation"
-            className="hidden md:flex items-center gap-8"
+            className="hidden md:flex items-center gap-7"
           >
             {NAV_LINKS.map((link) => (
               <NavLink
@@ -131,8 +132,8 @@ export default function Navbar({
                     transition={{ duration: 0.16 }}
                     className={`inline-block transition-colors duration-200 ${
                       isActive
-                        ? 'text-[#1F1E1C]'
-                        : 'text-[#5C5852] hover:text-[#1F1E1C]'
+                        ? 'text-[#1F1E1C] dark:text-[#FAF8F4]'
+                        : 'text-[#5C5852] dark:text-[#B7B0A4] hover:text-[#1F1E1C] dark:hover:text-[#FAF8F4]'
                     }`}
                   >
                     {link.label}
@@ -153,8 +154,12 @@ export default function Navbar({
             ))}
           </nav>
 
-          {/* Right Zone: Search, Favorites, Bag & Mobile Menu Toggle */}
+          {/* Right Zone: Attractive Daylight/Evening Button, Search, Favorites, Bag & Menu */}
           <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+            <div className="hidden sm:block">
+              <ThemeToggleButton />
+            </div>
+
             {onOpenSearch && (
               <motion.button
                 type="button"
@@ -162,9 +167,9 @@ export default function Navbar({
                 whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.94 }}
                 aria-label="Search boutique catalog"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-[rgba(31,30,28,0.14)] bg-white text-[#1F1E1C] transition-colors hover:border-[#C6A15B] hover:bg-[#FAF8F4] cursor-pointer"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-[rgba(31,30,28,0.14)] dark:border-white/15 bg-white dark:bg-[#131819] text-[#1F1E1C] dark:text-[#F5F1E8] transition-colors hover:border-[#C6A15B] hover:bg-[#FAF8F4] dark:hover:bg-[#1B2425] cursor-pointer"
               >
-                <Search className="h-4 w-4 text-[#5C5852]" strokeWidth={1.75} />
+                <Search className="h-4 w-4 text-[#5C5852] dark:text-[#C8C1B4]" strokeWidth={1.75} />
               </motion.button>
             )}
 
@@ -175,18 +180,18 @@ export default function Navbar({
                 whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.94 }}
                 aria-label={`Open saved favorites, ${wishlistCount} items`}
-                className="relative inline-flex h-10 w-10 items-center justify-center rounded-sm border border-[rgba(31,30,28,0.14)] bg-white text-[#1F1E1C] transition-colors hover:border-[#C6A15B] hover:bg-[#FAF8F4] cursor-pointer"
+                className="relative inline-flex h-10 w-10 items-center justify-center rounded-sm border border-[rgba(31,30,28,0.14)] dark:border-white/15 bg-white dark:bg-[#131819] text-[#1F1E1C] dark:text-[#F5F1E8] transition-colors hover:border-[#C6A15B] hover:bg-[#FAF8F4] dark:hover:bg-[#1B2425] cursor-pointer"
               >
                 <Heart
                   className={`h-4 w-4 ${
                     wishlistCount > 0
-                      ? 'fill-[#9F3A2F] text-[#9F3A2F]'
-                      : 'text-[#5C5852]'
+                      ? 'fill-[#9F3A2F] text-[#9F3A2F] dark:fill-[#E56B60] dark:text-[#E56B60]'
+                      : 'text-[#5C5852] dark:text-[#C8C1B4]'
                   }`}
                   strokeWidth={1.75}
                 />
                 {wishlistCount > 0 && (
-                  <span className="absolute -right-1 -top-1 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#233D3D] px-1 text-[10px] font-semibold tabular-nums text-white">
+                  <span className="absolute -right-1 -top-1 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#233D3D] dark:bg-[#C6A15B] px-1 text-[10px] font-semibold tabular-nums text-white dark:text-[#141311]">
                     {wishlistCount}
                   </span>
                 )}
@@ -210,7 +215,7 @@ export default function Navbar({
               whileHover={{ y: -1 }}
               whileTap={{ scale: 0.96 }}
               aria-label={`Open shopping bag, ${cartCount} items`}
-              className="relative inline-flex items-center gap-2 rounded-sm border border-[rgba(31,30,28,0.16)] bg-white px-3.5 sm:px-4 h-10 text-sm font-medium text-[#1F1E1C] transition-colors duration-150 hover:border-[#C6A15B] hover:bg-[#FAF8F4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6A15B] whitespace-nowrap shrink-0 cursor-pointer"
+              className="relative inline-flex items-center gap-2 rounded-sm border border-[rgba(31,30,28,0.16)] dark:border-[rgba(213,178,110,0.4)] bg-white dark:bg-[#131819] px-3 sm:px-4 h-10 text-sm font-medium text-[#1F1E1C] dark:text-[#F5F1E8] transition-colors duration-150 hover:border-[#C6A15B] hover:bg-[#FAF8F4] dark:hover:bg-[#1B2425] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6A15B] whitespace-nowrap shrink-0 cursor-pointer"
             >
               {bagBumpKey > 0 && (
                 <motion.span
@@ -224,8 +229,8 @@ export default function Navbar({
                   +1
                 </motion.span>
               )}
-              <ShoppingBag className="h-4 w-4 text-[#967534]" strokeWidth={1.75} />
-              <span className="hidden sm:inline">Bag</span>
+              <ShoppingBag className="h-4 w-4 text-[#967534] dark:text-[#D5B26E]" strokeWidth={1.75} />
+              <span className="hidden lg:inline">Bag</span>
               <AnimatePresence mode="popLayout" initial={false}>
                 <motion.span
                   key={cartCount}
@@ -233,7 +238,7 @@ export default function Navbar({
                   animate={{ scale: 1, opacity: 1 }}
                   exit={{ scale: 0.7, opacity: 0 }}
                   transition={{ type: 'spring', stiffness: 450, damping: 24 }}
-                  className="tabular-nums text-[#233D3D] font-semibold"
+                  className="tabular-nums text-[#233D3D] dark:text-[#E6CB93] font-semibold"
                 >
                   ({cartCount})
                 </motion.span>
@@ -246,7 +251,7 @@ export default function Navbar({
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-expanded={mobileOpen}
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-sm border border-[rgba(31,30,28,0.14)] text-[#1F1E1C] hover:bg-[#FAF8F4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6A15B] cursor-pointer"
+              className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-sm border border-[rgba(31,30,28,0.14)] dark:border-white/15 text-[#1F1E1C] dark:text-[#F5F1E8] hover:bg-[#FAF8F4] dark:hover:bg-[#1B2425] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6A15B] cursor-pointer"
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </motion.button>
@@ -262,7 +267,7 @@ export default function Navbar({
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-            className="md:hidden overflow-hidden border-t border-[rgba(31,30,28,0.08)] bg-white"
+            className="md:hidden overflow-hidden border-t border-[rgba(31,30,28,0.08)] dark:border-white/10 bg-white dark:bg-[#0E1314]"
           >
             <nav aria-label="Mobile navigation" className="px-4 py-4 flex flex-col gap-1">
               {NAV_LINKS.map((link, idx) => (
@@ -279,8 +284,8 @@ export default function Navbar({
                     className={({ isActive }) =>
                       `flex items-center justify-between px-3 py-3 text-base font-medium rounded-sm transition-colors ${
                         isActive
-                          ? 'bg-[#FAF8F4] text-[#1F1E1C] border-b border-[#C6A15B]'
-                          : 'text-[#5C5852] hover:bg-[#FAF8F4] hover:text-[#1F1E1C]'
+                          ? 'bg-[#FAF8F4] dark:bg-[#172021] text-[#1F1E1C] dark:text-[#FAF8F4] border-b border-[#C6A15B]'
+                          : 'text-[#5C5852] dark:text-[#B7B0A4] hover:bg-[#FAF8F4] dark:hover:bg-[#172021] hover:text-[#1F1E1C] dark:hover:text-[#FAF8F4]'
                       }`
                     }
                   >
@@ -291,6 +296,13 @@ export default function Navbar({
                   </NavLink>
                 </motion.div>
               ))}
+
+              <div className="pt-3 mt-2 border-t border-[rgba(31,30,28,0.08)] dark:border-white/10 flex items-center justify-between px-3">
+                <span className="text-xs font-medium text-[#5C5852] dark:text-[#B7B0A4]">
+                  Theme
+                </span>
+                <ThemeToggleButton compact />
+              </div>
             </nav>
           </motion.div>
         )}
